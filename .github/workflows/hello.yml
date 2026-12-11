@@ -1,14 +1,16 @@
-name: Afficher README
+name: Version Node
 
 on:
   workflow_dispatch:
 
 jobs:
-  afficher:
+  node-version:
     runs-on: ubuntu-latest
     steps:
-      - name: Récupérer le dépôt
-        uses: actions/checkout@v4
+      - name: Installer Node.js 18
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 18
 
-      - name: Afficher le README
-        run: cat README.md
+      - name: Afficher la version de Node.js
+        run: node --version
