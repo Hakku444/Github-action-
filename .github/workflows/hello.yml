@@ -1,9 +1,14 @@
-name: Exercice 1
+name: Afficher README
 
-on: push
+on:
+  workflow_dispatch:
 
 jobs:
-  job_exit:
+  afficher:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "je teste ex1"
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Afficher le README
+        run: cat README.md
